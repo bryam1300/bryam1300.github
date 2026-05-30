@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ESA — Escola de Sargentos das Armas</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Lato:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+--bg:#07090A;--bg1:#0C110A;--bg2:#121C08;--bg3:#1A2B0C;
+--green:#253E0D;--green2:#2D4A10;--green3:#3B6018;
+--gold:#C8A42A;--gold2:#E8C860;--gold3:#8B7020;
+--text:#E8DCC8;--tm:#A09878;--td:#706858;
+--bd:rgba(200,164,42,0.2);--bds:rgba(200,164,42,0.45);
+--red:#8B2020;--blue:#1A4A7A;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Lato',sans-serif;line-height:1.6;overflow-x:hidden;font-size:15px}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px}
+h1,h2,h3,h4,h5,h6{font-family:'Oswald',sans-serif;letter-spacing:1.5px}
+a{color:var(--gold);text-decoration:none}
+button{cursor:pointer;font-family:'Lato',sans-serif}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes glow{0%,100%{text-shadow:0 0 8px rgba(200,164,42,0.4)}50%{text-shadow:0 0 20px rgba(200,164,42,0.8)}}
+.glow{animation:glow 2s ease infinite}
+
+/* NAV */
+#navbar{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(7,9,10,0.97);border-bottom:1px solid var(--bds);backdrop-filter:blur(10px)}
+.nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 20px;height:62px}
+.nav-brand{display:flex;align-items:center;gap:12px;cursor:pointer}
+.nav-shield{width:38px;height:38px;background:linear-gradient(135deg,var(--green2),var(--green3));border:2px solid var(--gold);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:18px}
+.nav-title{font-family:'Oswald',sans-serif;color:var(--gold);font-size:1.2rem;letter-spacing:3px;font-weight:700}
+.nav-links{display:flex;gap:3px;align-items:center}
+.nav-btn{background:none;border:none;color:var(--tm);font-family:'Oswald',sans-serif;font-size:.72rem;letter-spacing:1.5px;padding:6px 10px;border-radius:3px;transition:all .2s;cursor:pointer;text-transform:uppercase}
+.nav-btn:hover,.nav-btn.active{color:var(--gold);background:rgba(200,164,42,0.08)}
+.nav-btn.highlight{background:var(--gold);color:#07090A;font-weight:700}
+.nav-btn.highlight:hover{background:var(--gold2)}
+#menu-toggle{display:none;background:none;border:1px solid var(--bd);color:var(--gold);padding:6px 10px;border-radius:3px;font-size:16px}
+#mobile-menu{display:none;position:fixed;top:62px;left:0;right:0;background:#0C110A;border-bottom:1px solid var(--bds);z-index:999;padding:10px}
+#mobile-menu .nav-btn{display:block;width:100%;text-align:left;padding:10px 15px;border-bottom:1px solid var(--bd)}
+
+/* PAGES */
+.page{display:none;min-height:calc(100vh - 62px);padding-top:62px;animation:fadeIn .4s ease}
+.page.active{display:block}
+.container{max-width:1100px;margin:0 auto;padding:0 20px}
+.section{padding:60px 0}
+.section-title{font-family:'Oswald',sans-serif;font-size:1.8rem;color:var(--gold);letter-spacing:3px;text-transform:uppercase;margin-bottom:8px}
+.section-line{width:60px;height:3px;background:linear-gradient(90deg,var(--gold),transparent);margin-bottom:30px}
+.gold{color:var(--gold)}
+.card{background:var(--bg1);border:1px solid var(--bd);border-radius:4px;padding:24px;transition:all .25s}
+.card:hover{border-color:var(--bds);transform:translateY(-2px)}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+@media(max-width:768px){.grid2,.grid3,.grid4{grid-template-columns:1fr}.nav-links{display:none}#menu-toggle{display:block}}
+@media(max-width:900px){.grid3{grid-template-columns:repeat(2,1fr)}}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;padding:80px 20px}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,rgba(45,74,16,0.4) 0%,transparent 70%),repeating-linear-gradient(45deg,transparent,transparent 30px,rgba(200,164,42,0.015) 30px,rgba(200,164,42,0.015) 31px)}
+.hero-content{position:relative;z-index:2}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(200,164,42,0.1);border:1px solid var(--bds);padding:6px 16px;border-radius:2px;font-family:'Oswald',sans-serif;font-size:.8rem;letter-spacing:3px;color:var(--gold);margin-bottom:24px;text-transform:uppercase}
+.hero-shield{font-size:80px;margin-bottom:20px;filter:drop-shadow(0 0 20px rgba(200,164,42,0.4))}
+.hero-title{font-family:'Oswald',sans-serif;font-size:clamp(2.5rem,6vw,5rem);font-weight:700;line-height:1.1;letter-spacing:4px;text-transform:uppercase;margin-bottom:10px}
+.hero-subtitle{font-family:'Oswald',sans-serif;font-size:clamp(1rem,2.5vw,1.5rem);color:var(--gold);letter-spacing:4px;margin-bottom:20px}
+.hero-desc{color:var(--tm);max-width:600px;margin:0 auto 40px;font-size:1rem;line-height:1.7}
+.hero-divider{width:200px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:20px auto}
+.btn-primary{background:var(--gold);color:#07090A;font-family:'Oswald',sans-serif;font-size:.9rem;letter-spacing:2px;padding:12px 30px;border:none;border-radius:2px;cursor:pointer;font-weight:700;text-transform:uppercase;transition:all .2s}
+.btn-primary:hover{background:var(--gold2);transform:translateY(-1px)}
+.btn-outline{background:transparent;color:var(--gold);font-family:'Oswald',sans-serif;font-size:.9rem;letter-spacing:2px;padding:11px 28px;border:1px solid var(--bds);border-radius:2px;cursor:pointer;font-weight:600;text-transform:uppercase;transition:all .2s}
+.btn-outline:hover{background:rgba(200,164,42,0.08)}
+.stats-bar{background:var(--bg2);border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);padding:30px 0}
+.stat-item{text-align:center}
+.stat-num{font-family:'Oswald',sans-serif;font-size:2.2rem;color:var(--gold);font-weight:700;line-height:1}
+.stat-label{font-size:.75rem;color:var(--tm);letter-spacing:2px;text-transform:uppercase;margin-top:4px}
+.feature-icon{width:50px;height:50px;background:rgba(200,164,42,0.1);border:1px solid var(--bd);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:15px}
+.news-card{border-left:3px solid var(--gold);padding:15px;background:var(--bg2);border-radius:0 4px 4px 0;margin-bottom:12px}
+.tag{display:inline-block;background:rgba(200,164,42,0.12);color:var(--gold);font-size:.7rem;letter-spacing:2px;padding:3px 10px;border-radius:2px;font-family:'Oswald',sans-serif;text-transform:uppercase;margin-bottom:8px}
+.mission-card{background:var(--bg2);border:1px solid var(--bd);padding:30px;border-radius:4px;position:relative;overflow:hidden}
+.mission-card::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:var(--gold)}
+.valor-item{display:flex;align-items:flex-start;gap:15px;padding:16px 0;border-bottom:1px solid var(--bd)}
+.valor-num{font-family:'Oswald',sans-serif;color:var(--gold);font-size:1.5rem;font-weight:700;min-width:40px;line-height:1}
+.timeline{position:relative;padding-left:40px}
+.timeline::before{content:'';position:absolute;left:15px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--gold),transparent)}
+.tl-item{position:relative;margin-bottom:35px}
+.tl-dot{position:absolute;left:-31px;top:5px;width:14px;height:14px;background:var(--gold);border:2px solid var(--bg);border-radius:50%}
+.tl-year{font-family:'Oswald',sans-serif;color:var(--gold);font-size:1rem;letter-spacing:2px;margin-bottom:4px}
+.tl-title{font-family:'Oswald',sans-serif;font-size:1.1rem;margin-bottom:6px;color:var(--text)}
+.tl-text{color:var(--tm);font-size:.9rem;line-height:1.6}
+.req-item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--bd)}
+.req-icon{color:var(--gold);font-size:1.1rem;min-width:22px}
+.step-card{background:var(--bg2);border:1px solid var(--bd);border-radius:4px;padding:20px;position:relative}
+.step-num{position:absolute;top:-12px;left:20px;background:var(--gold);color:#07090A;font-family:'Oswald',sans-serif;font-size:.85rem;padding:3px 12px;border-radius:2px;letter-spacing:1px;font-weight:700}
+.materia-row{display:flex;justify-content:space-between;align-items:center;padding:10px 15px;border-bottom:1px solid var(--bd);transition:.2s}
+.materia-row:hover{background:rgba(200,164,42,0.04)}
+.materia-bar{height:6px;background:var(--bd);border-radius:3px;flex:1;margin:0 15px}
+.materia-fill{height:6px;background:var(--gold);border-radius:3px}
+.subject-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:30px}
+.subject-card{background:var(--bg1);border:1px solid var(--bd);border-radius:4px;padding:24px 20px;cursor:pointer;transition:all .25s;text-align:center;position:relative;overflow:hidden}
+.subject-card::before{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--c,var(--gold));opacity:0;transition:.25s}
+.subject-card:hover{border-color:var(--bds);transform:translateY(-3px)}
+.subject-card:hover::before{opacity:1}
+.subject-card .sicon{font-size:36px;margin-bottom:12px;display:block}
+.subject-card h3{font-family:'Oswald',sans-serif;font-size:1rem;letter-spacing:2px;margin-bottom:6px}
+.subject-card p{font-size:.78rem;color:var(--tm)}
+.materials-layout{display:grid;grid-template-columns:240px 1fr;gap:0;min-height:600px;border:1px solid var(--bd);border-radius:4px;overflow:hidden}
+@media(max-width:768px){.materials-layout{grid-template-columns:1fr}}
+.topic-sidebar{background:var(--bg2);border-right:1px solid var(--bd)}
+.sidebar-header{padding:16px 20px;border-bottom:1px solid var(--bd);background:var(--bg3)}
+.sidebar-header h3{font-family:'Oswald',sans-serif;font-size:.95rem;letter-spacing:2px;color:var(--gold)}
+.topic-btn{width:100%;background:none;border:none;border-bottom:1px solid var(--bd);padding:11px 20px;text-align:left;color:var(--tm);font-size:.85rem;cursor:pointer;transition:.2s;display:flex;align-items:center;gap:8px;line-height:1.3}
+.topic-btn:hover{background:rgba(200,164,42,0.05);color:var(--text)}
+.topic-btn.active{background:rgba(200,164,42,0.1);color:var(--gold);border-left:3px solid var(--gold)}
+.content-area{background:var(--bg1);padding:30px 35px;overflow-y:auto;max-height:80vh}
+@media(max-width:768px){.content-area{padding:20px 15px;max-height:none}}
+.sc h2{font-family:'Oswald',sans-serif;color:var(--gold);font-size:1.4rem;letter-spacing:2px;padding:12px 0;border-bottom:1px solid var(--bd);margin:20px 0 15px;text-transform:uppercase}
+.sc h3{font-family:'Oswald',sans-serif;color:var(--gold2);font-size:1.05rem;letter-spacing:1px;margin:18px 0 10px}
+.sc p{margin:8px 0;color:var(--text);font-size:.9rem}
+.sc ul,.sc ol{margin:8px 0 8px 22px}
+.sc li{margin:5px 0;color:var(--text);font-size:.9rem}
+.sc strong{color:var(--gold2)}
+.fbox{background:rgba(200,164,42,0.07);border:1px solid var(--bds);border-left:4px solid var(--gold);border-radius:0 4px 4px 0;padding:14px 18px;margin:14px 0}
+.fbox h4{color:var(--gold);font-family:'Oswald',sans-serif;font-size:.78rem;letter-spacing:2px;margin-bottom:10px;text-transform:uppercase}
+.fbox p,.fbox li,.fbox ul{color:var(--gold2);font-size:.88rem}
+.ebox{background:rgba(30,60,15,0.25);border:1px solid rgba(60,120,25,0.35);border-left:4px solid #3D7020;border-radius:0 4px 4px 0;padding:14px 18px;margin:14px 0}
+.ebox h4{color:#6DB03A;font-family:'Oswald',sans-serif;font-size:.78rem;letter-spacing:2px;margin-bottom:10px;text-transform:uppercase}
+.ebox p,.ebox li{color:var(--text);font-size:.88rem}
+.tbox{background:rgba(100,20,20,0.15);border:1px solid rgba(150,30,30,0.3);border-left:4px solid var(--red);border-radius:0 4px 4px 0;padding:14px 18px;margin:14px 0}
+.tbox h4{color:#FF6060;font-family:'Oswald',sans-serif;font-size:.78rem;letter-spacing:2px;margin-bottom:10px;text-transform:uppercase}
+.tbox p,.tbox li{color:var(--text);font-size:.88rem}
+.qbox{background:rgba(10,20,40,0.4);border:1px solid rgba(30,60,120,0.3);border-left:4px solid #2A70C0;border-radius:0 4px 4px 0;padding:14px 18px;margin:14px 0}
+.qbox h4{color:#60A0E0;font-family:'Oswald',sans-serif;font-size:.78rem;letter-spacing:2px;margin-bottom:10px;text-transform:uppercase}
+.qbox p,.qbox li{color:var(--text);font-size:.88rem}
+.gbox{background:rgba(0,0,0,0.3);border:1px dashed var(--bd);border-radius:3px;padding:9px 14px;margin-top:8px;font-size:.85rem;color:var(--tm)}
+.gbox.show{color:var(--gold2)}
+.tbl{width:100%;border-collapse:collapse;margin:12px 0;font-size:.85rem}
+.tbl th{background:rgba(200,164,42,0.12);color:var(--gold);padding:8px 12px;border:1px solid var(--bd);font-family:'Oswald',sans-serif;letter-spacing:1px;text-align:left}
+.tbl td{padding:7px 12px;border:1px solid var(--bd);color:var(--text)}
+.tbl tr:hover td{background:rgba(200,164,42,0.04)}
+.badge{display:inline-block;font-family:'Oswald',sans-serif;font-size:.65rem;letter-spacing:1.5px;padding:2px 8px;border-radius:2px;margin-left:8px;text-transform:uppercase;vertical-align:middle}
+.badge-new{background:rgba(200,164,42,0.15);color:var(--gold)}
+.crono-day{display:flex;gap:15px;padding:12px 0;border-bottom:1px solid var(--bd)}
+.crono-label{font-family:'Oswald',sans-serif;color:var(--gold);min-width:80px;font-size:.85rem;letter-spacing:1px}
+.inst-card{background:var(--bg2);border:1px solid var(--bd);border-radius:4px;overflow:hidden}
+.inst-thumb{height:120px;display:flex;align-items:center;justify-content:center;font-size:48px;background:var(--bg3);border-bottom:1px solid var(--bd)}
+.inst-info{padding:16px}
+.contact-item{display:flex;align-items:flex-start;gap:15px;padding:20px 0;border-bottom:1px solid var(--bd)}
+.contact-icon{font-size:24px;min-width:40px}
+.alert-box{background:rgba(200,164,42,0.08);border:1px solid var(--bds);border-radius:4px;padding:20px;margin-top:20px;display:flex;gap:15px;align-items:flex-start}
+footer{background:#050706;border-top:1px solid var(--bds);padding:50px 0 20px}
+.footer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-bottom:40px}
+@media(max-width:768px){.footer-grid{grid-template-columns:1fr}}
+.footer-logo{font-family:'Oswald',sans-serif;font-size:1.3rem;color:var(--gold);letter-spacing:3px;margin-bottom:10px}
+.footer-links a{display:block;color:var(--tm);font-size:.85rem;padding:4px 0;transition:.2s;cursor:pointer}
+.footer-links a:hover{color:var(--gold)}
+.footer-bottom{border-top:1px solid var(--bd);padding-top:20px;text-align:center;color:var(--td);font-size:.78rem}
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <div class="nav-inner">
+    <div class="nav-brand" onclick="showPage('home')">
+      <div class="nav-shield">⚔️</div>
+      <span class="nav-title">ESA</span>
+    </div>
+    <div class="nav-links" id="navlinks">
+      <button class="nav-btn active" onclick="showPage('home')" data-page="home">Início</button>
+      <button class="nav-btn" onclick="showPage('sobre')" data-page="sobre">Sobre</button>
+      <button class="nav-btn" onclick="showPage('historia')" data-page="historia">História</button>
+      <button class="nav-btn" onclick="showPage('concurso')" data-page="concurso">Concurso</button>
+      <button class="nav-btn" onclick="showPage('cursos')" data-page="cursos">Cursos</button>
+      <button class="nav-btn highlight" onclick="showPage('materiais')" data-page="materiais">📚 Estudos</button>
+      <button class="nav-btn" onclick="showPage('instalacoes')" data-page="instalacoes">Instalações</button>
+      <button class="nav-btn" onclick="showPage('contato')" data-page="contato">Contato</button>
+    </div>
+    <button id="menu-toggle" onclick="toggleMenu()">☰</button>
+  </div>
+  <div id="mobile-menu">
+    <button class="nav-btn" onclick="showPage('home')">🏠 Início</button>
+    <button class="nav-btn" onclick="showPage('sobre')">🎖️ Sobre a ESA</button>
+    <button class="nav-btn" onclick="showPage('historia')">📜 História</button>
+    <button class="nav-btn" onclick="showPage('concurso')">📋 Concurso CASM</button>
+    <button class="nav-btn" onclick="showPage('cursos')">🎓 Cursos</button>
+    <button class="nav-btn" onclick="showPage('materiais')">📚 Material de Estudos</button>
+    <button class="nav-btn" onclick="showPage('instalacoes')">🏛️ Instalações</button>
+    <button class="nav-btn" onclick="showPage('contato')">📞 Contato</button>
+  </div>
+</nav>
+
+<!-- HOME -->
+<div id="page-home" class="page active">
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="hero-badge">⭐ Excelência · Disciplina · Patriotismo ⭐</div>
+      <div class="hero-shield">🛡️</div>
+      <h1 class="hero-title">Escola de<br><span class="gold glow">Sargentos das Armas</span></h1>
+      <div class="hero-subtitle">TRÊS CORAÇÕES — MINAS GERAIS — DESDE 1956</div>
+      <div class="hero-divider"></div>
+      <p class="hero-desc">A ESA é a instituição de ensino do Exército Brasileiro responsável pela formação dos sargentos das armas de combate. Tradição, disciplina e excelência militar desde 1956.</p>
+      <div style="display:flex;gap:15px;justify-content:center;flex-wrap:wrap">
+        <button class="btn-primary" onclick="showPage('materiais')">📚 Estudar Agora</button>
+        <button class="btn-outline" onclick="showPage('concurso')">Ver Concurso CASM</button>
+      </div>
+    </div>
+  </div>
+  <div class="stats-bar">
+    <div class="container">
+      <div class="grid4">
+        <div class="stat-item"><div class="stat-num">1956</div><div class="stat-label">Fundada em</div></div>
+        <div class="stat-item"><div class="stat-num">+65</div><div class="stat-label">Anos de tradição</div></div>
+        <div class="stat-item"><div class="stat-num">6</div><div class="stat-label">Armas de combate</div></div>
+        <div class="stat-item"><div class="stat-num">+50k</div><div class="stat-label">Sargentos formados</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="container">
+      <div class="section-title">Destaques</div>
+      <div class="section-line"></div>
+      <div class="grid3">
+        <div class="card"><div class="feature-icon">🎯</div><h3 style="font-family:'Oswald',sans-serif;font-size:1rem;letter-spacing:1.5px;margin-bottom:8px">MISSÃO INSTITUCIONAL</h3><p style="color:var(--tm);font-size:.88rem">Formar sargentos com aptidão técnica, liderança e valores militares para as Armas de combate do Exército Brasileiro.</p></div>
+        <div class="card"><div class="feature-icon">📋</div><h3 style="font-family:'Oswald',sans-serif;font-size:1rem;letter-spacing:1.5px;margin-bottom:8px">CONCURSO CASM</h3><p style="color:var(--tm);font-size:.88rem">Concurso de Admissão à ESA anual com provas de Matemática, Português, Inglês, Física e mais.</p><button class="btn-outline" style="margin-top:12px;font-size:.75rem;padding:7px 16px" onclick="showPage('concurso')">Saiba mais →</button></div>
+        <div class="card"><div class="feature-icon">📚</div><h3 style="font-family:'Oswald',sans-serif;font-size:1rem;letter-spacing:1.5px;margin-bottom:8px">MATERIAL PREMIUM</h3><p style="color:var(--tm);font-size:.88rem">Apostila completa com todas as matérias do edital: teoria, fórmulas, exemplos e questões comentadas.</p><button class="btn-primary" style="margin-top:12px;font-size:.75rem;padding:7px 16px" onclick="showPage('materiais')">Acessar agora →</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="section" style="background:var(--bg1);border-top:1px solid var(--bd);border-bottom:1px solid var(--bd)">
+    <div class="container">
+      <div class="grid2">
+        <div>
+          <div class="section-title">Sobre a ESA</div>
+          <div class="section-line"></div>
+          <p style="color:var(--tm);margin-bottom:15px">A Escola de Sargentos das Armas (ESA), localizada em Três Corações — MG, é o estabelecimento de ensino do Exército Brasileiro destinado à formação de sargentos para as Armas de combate.</p>
+          <p style="color:var(--tm);margin-bottom:15px">O Curso de Formação de Sargentos (CFS) tem duração de aproximadamente 12 meses e habilita nas armas de Infantaria, Cavalaria, Artilharia, Engenharia, Comunicações e Material Bélico.</p>
+          <button class="btn-outline" onclick="showPage('sobre')">Conhecer a ESA →</button>
+        </div>
+        <div>
+          <div class="section-title">Notícias</div>
+          <div class="section-line"></div>
+          <div class="news-card"><div class="tag">Concurso</div><p style="font-size:.88rem">Edital CASM 2025 publicado — inscrições abertas para todo o Brasil</p></div>
+          <div class="news-card"><div class="tag">Formatura</div><p style="font-size:.88rem">Turma 2024 do CFS recebe pelotão de saída em cerimônia histórica</p></div>
+          <div class="news-card"><div class="tag">Estudos</div><p style="font-size:.88rem">Material de estudos completo atualizado conforme edital 2025</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="container">
+      <div style="text-align:center;padding:40px 20px;background:var(--bg2);border:1px solid var(--bds);border-radius:4px">
+        <div style="font-size:50px;margin-bottom:20px">📚</div>
+        <h2 class="section-title" style="margin-bottom:10px">Comece a Estudar Agora</h2>
+        <p style="color:var(--tm);max-width:550px;margin:0 auto 25px">Material completo e gratuito. Matemática, Português, Inglês, História, Geografia, Cronograma e Simulados.</p>
+        <button class="btn-primary" style="font-size:1rem;padding:14px 40px" onclick="showPage('materiais')">Acessar Material de Estudos</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SOBRE -->
+<div id="page-sobre" class="page">
+  <div class="section">
+    <div class="container">
+      <div class="section-title">Sobre a ESA</div>
+      <div class="section-line"></div>
+      <div class="grid3" style="margin-bottom:40px">
+        <div class="mission-card"><h3 style="font-family:'Oswald',sans-serif;color:var(--gold);font-size:1rem;letter-spacing:2px;margin-bottom:12px">🎯 MISSÃO</h3><p style="color:var(--tm);font-size:.9rem">Realizar o Curso de Formação de Sargentos das Armas, preparando militares com aptidão técnico-profissional, espírito de corpo e valores militares.</p></div>
+        <div class="mission-card"><h3 style="font-family:'Oswald',sans-serif;color:var(--gold);font-size:1rem;letter-spacing:2px;margin-bottom:12px">👁️ VISÃO</h3><p style="color:var(--tm);font-size:.9rem">Ser referência de excelência na formação de graduados militares no Sistema de Ensino do Exército.</p></div>
+        <div class="mission-card"><h3 style="font-family:'Oswald',sans-serif;color:var(--gold);font-size:1rem;letter-spacing:2px;margin-bottom:12px">⚜️ VALORES</h3><p style="color:var(--tm);font-size:.9rem">Patriotismo, Hierarquia, Disciplina, Honra Militar, Lealdade, Camaradagem, Ética e Espírito de Corpo.</p></div>
+      </div>
+      <div class="grid2" style="margin-bottom:40px">
+        <div class="card">
+          <h3 style="font-family:'Oswald',sans-serif;color:var(--gold);margin-bottom:15px;letter-spacing:1.5px">📌 Dados Institucionais</h3>
+          <div class="req-item"><span class="req-icon">📍</span><span>Três Corações, Minas Gerais — Brasil</span></div>
+          <div class="req-item"><span class="req-icon">📅</span><span>Fundada em 27 de agosto de 1956</span></div>
+          <div class="req-item"><span class="req-icon">🏫</span><span>Estabelecimento de Ensino do Exército Brasileiro</span></div>
+          <div class="req-item"><span class="req-icon">🎖️</span><span>Subordinada ao DECEx</span></div>
+          <div class="req-item"><span class="req-icon">⏱️</span><span>Curso de Formação: ~12 meses</span></div>
+        </div>
+        <div class="card">
+          <h3 style="font-family:'Oswald',sans-serif;color:var(--gold);margin-bottom:15px;letter-spacing:1.5px">⚔️ Armas Contempladas</h3>
+          <div class="req-item"><span style="color:#4CAF50">●</span><span><strong>Infantaria</strong> — Arma-mãe do Exército</span></div>
+          <div class="req-item"><span style="color:#2196F3">●</span><span><strong>Cavalaria</strong> — Reconhecimento e exploração</span></div>
+          <div class="req-item"><span style="color:#FF9800">●</span><span><strong>Artilharia</strong> — Apoio de fogo</span></div>
+          <div class="req-item"><span style="color:#9C27B0">●</span><span><strong>Engenharia de Combate</strong></span></div>
+          <div class="req-item"><span style="color:#F44336">●</span><span><strong>Comunicações</strong> — Telecomunicações militares</span></div>
+          <div class="req-item"><span style="color:#607D8B">●</span><span><strong>Material Bélico</strong> — Manutenção e armamento</span></div>
+        </div>
+      </div>
+      <h2 class="section-title">Valores Militares</h2>
+      <div class="section-line"></div>
+      <div class="grid2">
+        <div>
+          <div class="valor-item"><div class="valor-num">01</div><div><strong style="color:var(--gold)">PATRIOTISMO</strong><p style="color:var(--tm);font-size:.85rem;margin-top:4px">Amor incondicional à Pátria e dedicação ao serviço da nação brasileira.</p></div></div>
+          <div class="valor-item"><div class="valor-num">02</div><div><strong style="color:var(--gold)">HIERARQUIA E DISCIPLINA</strong><p style="color:var(--tm);font-size:.85rem;margin-top:4px">Pilares fundamentais da organização militar.</p></div></div>
+          <div class="valor-item"><div class="valor-num">03</div><div><strong style="color:var(--gold)">HONRA MILITAR</strong><p style="color:var(--tm);font-size:.85rem;margin-top:4px">Integridade e comprometimento com a ética em todas as ações.</p></div></div>
+          <div class="valor-item"><div class="valor-num">04</div><div><strong style="color:var(--gold)">LEALDADE</strong><p style="color:var(--tm);font-size:.85rem;margin-top:4px">Fidelidade aos superiores, companheiros e à instituição.</p></div></div>
+        </div>
+        <div>
+          <div class="valor-item"><div class="valor-num">05</div><div><strong style="color:var(--gold)">CAMARADAGEM</strong><p style="color:var(--tm);font-size:.85rem;margin-top:4px">Espírito de grupo e solidariedade entre os militares.</p></div></div>
+          <div class="valor-item"><div class="valor-num">06</div><div><strong style="color:var(--gold)">CORAGEM</strong><p style="color:var(--tm);font-size:.85rem;margin-top:4px">Capacidade de agir com determinação frente às adversidades.</p></div></div>
+          <div class="valor-item"><div class="valor-num">07</div><div><strong style="color:var(--gold)">RESPONSABILIDADE</strong><p style="color:var(--tm);font-size:.85rem;margin-top:4px">Compromisso com as missões recebidas.</p></div></div>
+          <div class="valor-item"><div class="valor-num">08</div><div><strong style="color:var(--gold)">ESPÍRITO DE CORPO</strong><p style="color:var(--tm);font-size:.85rem;margin-top:4px">Orgulho de pertencer à ESA e ao Exército Brasileiro.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HISTÓRIA -->
+<div id="page-historia" class="page">
+  <div class="section">
+    <div class="container">
+      <div class="section-title">História da ESA</div>
+      <div class="section-line"></div>
+      <div class="grid2">
+        <div class="timeline">
+          <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">1946</div><div class="tl-title">Criação do Centro de Preparação de Sargentos</div><div class="tl-text">O Exército Brasileiro cria o CPS para padronizar a formação dos graduados militares das armas de combate.</div></div>
+          <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">1956</div><div class="tl-title">Fundação Oficial da ESA</div><div class="tl-text">Em 27 de agosto de 1956, é criada oficialmente a ESA em Três Corações, MG, pelo Decreto nº 39.887.</div></div>
+          <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">1960s</div><div class="tl-title">Expansão e Modernização</div><div class="tl-text">Ampliação das instalações. CFS ganha estrutura definitiva com separação por armas e especialidades.</div></div>
+          <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">1970s</div><div class="tl-title">Consolidação como Referência</div><div class="tl-text">A ESA consolida-se como principal referência de formação de sargentos combatentes no Brasil.</div></div>
+          <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">1980s</div><div class="tl-title">Reestruturação Curricular</div><div class="tl-text">Ênfase em liderança, tática de pequenas frações e instrução física militar intensiva.</div></div>
+        </div>
+        <div class="timeline">
+          <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">1990s</div><div class="tl-title">Tecnologia e Modernidade</div><div class="tl-text">Introdução de recursos tecnológicos. Modernização das armas e equipamentos na instrução.</div></div>
+          <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2000s</div><div class="tl-title">Reformulação do CASM</div><div class="tl-text">O CASM passa por reformulações para aumentar a qualidade dos candidatos selecionados.</div></div>
+          <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2010s</div><div class="tl-title">Excelência Operacional</div><div class="tl-text">Sargentos formados pela ESA participam de missões de paz da ONU e operações de GLO.</div></div>
+          <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2020s</div><div class="tl-title">Era Digital</div><div class="tl-text">Adaptação aos métodos modernos: guerra cibernética, sistemas de combate digitais.</div></div>
+          <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2025</div><div class="tl-title">ESA Hoje</div><div class="tl-text">Com mais de 65 anos, a ESA é a mais importante escola de formação de sargentos das armas de combate do Brasil.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONCURSO -->
+<div id="page-concurso" class="page">
+  <div class="section">
+    <div class="container">
+      <div class="section-title">Concurso de Admissão — CASM</div>
+      <div class="section-line"></div>
+      <div class="grid2" style="margin-bottom:40px">
+        <div class="card">
+          <h3 style="font-family:'Oswald',sans-serif;color:var(--gold);margin-bottom:18px;letter-spacing:1.5px">✅ Requisitos Básicos</h3>
+          <div class="req-item"><span class="req-icon">🇧🇷</span><span>Ser brasileiro nato</span></div>
+          <div class="req-item"><span class="req-icon">👤</span><span>Sexo masculino</span></div>
+          <div class="req-item"><span class="req-icon">🎂</span><span>Entre 18 e 24 anos no ano do concurso</span></div>
+          <div class="req-item"><span class="req-icon">📏</span><span>Altura mínima de 1,60m</span></div>
+          <div class="req-item"><span class="req-icon">🎓</span><span>Ensino médio completo</span></div>
+          <div class="req-item"><span class="req-icon">💪</span><span>Aptidão física comprovada</span></div>
+          <div class="req-item"><span class="req-icon">⚕️</span><span>Apto em exame de saúde</span></div>
+        </div>
+        <div>
+          <div class="card">
+            <h3 style="font-family:'Oswald',sans-serif;color:var(--gold);margin-bottom:15px;letter-spacing:1.5px">📅 Etapas do Concurso</h3>
+            <div class="step-card" style="margin-bottom:25px;margin-top:20px"><div class="step-num">FASE 1</div><h4 style="font-family:'Oswald',sans-serif;font-size:.95rem;margin-top:8px;margin-bottom:6px">Provas Escritas Objetivas</h4><p style="color:var(--tm);font-size:.85rem">Português, Matemática, Inglês, História, Geografia e Física. Realizadas em cidades sedes.</p></div>
+            <div class="step-card" style="margin-bottom:25px;margin-top:20px"><div class="step-num">FASE 2</div><h4 style="font-family:'Oswald',sans-serif;font-size:.95rem;margin-top:8px;margin-bottom:6px">Teste de Aptidão Física (TAF)</h4><p style="color:var(--tm);font-size:.85rem">Flexão, barra, abdominal, corrida 12 min. Caráter eliminatório.</p></div>
+            <div class="step-card" style="margin-top:20px"><div class="step-num">FASE 3</div><h4 style="font-family:'Oswald',sans-serif;font-size:.95rem;margin-top:8px;margin-bottom:6px">Inspeção de Saúde + Avaliação Psicológica</h4><p style="color:var(--tm);font-size:.85rem">Exames médicos e avaliação psicológica em OM de referência.</p></div>
+          </div>
+        </div>
+      </div>
+      <h2 class="section-title">Matérias e Pesos</h2>
+      <div class="section-line"></div>
+      <div class="card" style="margin-bottom:30px">
+        <div class="materia-row"><span style="min-width:140px;font-family:'Oswald',sans-serif;letter-spacing:1px">Matemática</span><div class="materia-bar"><div class="materia-fill" style="width:90%"></div></div><span style="color:var(--gold);font-family:'Oswald',sans-serif">90 pts</span></div>
+        <div class="materia-row"><span style="min-width:140px;font-family:'Oswald',sans-serif;letter-spacing:1px">Português</span><div class="materia-bar"><div class="materia-fill" style="width:80%"></div></div><span style="color:var(--gold);font-family:'Oswald',sans-serif">80 pts</span></div>
+        <div class="materia-row"><span style="min-width:140px;font-family:'Oswald',sans-serif;letter-spacing:1px">Inglês</span><div class="materia-bar"><div class="materia-fill" style="width:60%"></div></div><span style="color:var(--gold);font-family:'Oswald',sans-serif">60 pts</span></div>
+        <div class="materia-row"><span style="min-width:140px;font-family:'Oswald',sans-serif;letter-spacing:1px">Física</span><div class="materia-bar"><div class="materia-fill" style="width:60%"></div></div><span style="color:var(--gold);font-family:'Oswald',sans-serif">60 pts</span></div>
+        <div class="materia-row"><span style="min-width:140px;font-family:'Oswald',sans-serif;letter-spacing:1px">História</span><div class="materia-bar"><div class="materia-fill" style="width:40%"></div></div><span style="color:var(--gold);font-family:'Oswald',sans-serif">40 pts</span></div>
+        <div class="materia-row"><span style="min-width:140px;font-family:'Oswald',sans-serif;letter-spacing:1px">Geografia</span><div class="materia-bar"><div class="materia-fill" style="width:30%"></div></div><span style="color:var(--gold);font-family:'Oswald',sans-serif">30 pts</span></div>
+      </div>
+      <h2 class="section-title">Teste de Aptidão Física</h2>
+      <div class="section-line"></div>
+      <div class="card">
+        <table class="tbl">
+          <tr><th>Exercício</th><th>Mínimo</th><th>Nota Máxima</th></tr>
+          <tr><td>Corrida 12 min (Cooper)</td><td>2.400m</td><td>2.800m+</td></tr>
+          <tr><td>Flexão de Braço (Barra)</td><td>6 reps</td><td>12+ reps</td></tr>
+          <tr><td>Flexão de Braço (Solo)</td><td>30 reps</td><td>50+ reps</td></tr>
+          <tr><td>Abdominal</td><td>40 reps</td><td>70+ reps</td></tr>
+        </table>
+        <p style="color:var(--tm);font-size:.8rem;margin-top:10px">* Valores aproximados. Consulte sempre o edital vigente.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CURSOS -->
+<div id="page-cursos" class="page">
+  <div class="section">
+    <div class="container">
+      <div class="section-title">Cursos da ESA</div>
+      <div class="section-line"></div>
+      <div class="grid2">
+        <div class="card">
+          <h3 style="font-family:'Oswald',sans-serif;color:var(--gold);margin-bottom:15px;letter-spacing:2px">🎓 CURSO DE FORMAÇÃO DE SARGENTOS (CFS)</h3>
+          <p style="color:var(--tm);font-size:.9rem;margin-bottom:15px">Curso principal da ESA, com duração de ~12 meses, destinado à formação de sargentos das Armas de combate.</p>
+          <div class="req-item"><span class="req-icon">⏱️</span><span>Duração: ~12 meses</span></div>
+          <div class="req-item"><span class="req-icon">📍</span><span>Local: Três Corações — MG</span></div>
+          <div class="req-item"><span class="req-icon">🎖️</span><span>Título: 3º Sargento das Armas</span></div>
+          <div class="req-item"><span class="req-icon">💰</span><span>Regime de internato com alimentação e alojamento</span></div>
+        </div>
+        <div class="card">
+          <h3 style="font-family:'Oswald',sans-serif;color:var(--gold);margin-bottom:12px;letter-spacing:1.5px">📝 Grade Curricular</h3>
+          <div class="grid2" style="gap:10px">
+            <div style="padding:8px;background:var(--bg3);border-radius:3px;font-size:.8rem">🎯 Tática Militar</div>
+            <div style="padding:8px;background:var(--bg3);border-radius:3px;font-size:.8rem">🔫 Armamento e Tiro</div>
+            <div style="padding:8px;background:var(--bg3);border-radius:3px;font-size:.8rem">🗺️ Topografia Militar</div>
+            <div style="padding:8px;background:var(--bg3);border-radius:3px;font-size:.8rem">📡 Comunicações Táticas</div>
+            <div style="padding:8px;background:var(--bg3);border-radius:3px;font-size:.8rem">💪 Instrução Física Militar</div>
+            <div style="padding:8px;background:var(--bg3);border-radius:3px;font-size:.8rem">🛡️ Combate Individual</div>
+            <div style="padding:8px;background:var(--bg3);border-radius:3px;font-size:.8rem">⚖️ Direito Militar</div>
+            <div style="padding:8px;background:var(--bg3);border-radius:3px;font-size:.8rem">👑 Liderança Militar</div>
+            <div style="padding:8px;background:var(--bg3);border-radius:3px;font-size:.8rem">🏥 Primeiros Socorros</div>
+            <div style="padding:8px;background:var(--bg3);border-radius:3px;font-size:.8rem">🌿 Operações na Selva</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MATERIAIS -->
+<div id="page-materiais" class="page">
+  <div class="section">
+    <div class="container">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap;gap:10px">
+        <div class="section-title" id="mat-title">📚 Material de Estudos — ESA</div>
+        <div id="mat-breadcrumb" style="display:none;align-items:center;gap:8px;font-family:'Oswald',sans-serif;font-size:.8rem;letter-spacing:1px;color:var(--tm)">
+          <button onclick="backToSubjects()" style="background:none;border:1px solid var(--bd);color:var(--tm);padding:4px 12px;border-radius:2px;cursor:pointer;font-family:'Oswald',sans-serif;font-size:.75rem;letter-spacing:1px">← VOLTAR</button>
+          <span id="crumb-subject" style="color:var(--gold)"></span>
+        </div>
+      </div>
+      <div class="section-line"></div>
+      <p id="mat-intro" style="color:var(--tm);margin-bottom:25px">Apostila premium completa atualizada conforme o edital da ESA. Selecione uma matéria:</p>
+      <div class="subject-grid" id="subject-grid">
+        <div class="subject-card" style="--c:#C8A42A" onclick="showSubject('matematica')"><span class="sicon">📐</span><h3>Matemática</h3><p>14 tópicos · Aritmética ao Cálculo</p><span class="badge badge-new">PRINCIPAL</span></div>
+        <div class="subject-card" style="--c:#8B7020" onclick="showSubject('portugues')"><span class="sicon">📚</span><h3>Português</h3><p>7 tópicos · Gramática completa</p></div>
+        <div class="subject-card" style="--c:#1A4A7A" onclick="showSubject('ingles')"><span class="sicon">🌐</span><h3>Inglês</h3><p>5 tópicos · Grammar & Reading</p></div>
+        <div class="subject-card" style="--c:#7A1A1A" onclick="showSubject('historia')"><span class="sicon">🏛️</span><h3>História</h3><p>5 tópicos · Brasil e Mundo</p></div>
+        <div class="subject-card" style="--c:#1A7A3A" onclick="showSubject('geografia')"><span class="sicon">🗺️</span><h3>Geografia</h3><p>3 tópicos · Brasil e Geopolítica</p></div>
+        <div class="subject-card" style="--c:#4A1A7A" onclick="showSubject('cronograma')"><span class="sicon">📅</span><h3>Cronograma</h3><p>Plano 6 meses + rotina diária</p></div>
+        <div class="subject-card" style="--c:#7A4A1A" onclick="showSubject('questoes')"><span class="sicon">❓</span><h3>Banco de Questões</h3><p>Simulados estilo ESA com gabarito</p></div>
+      </div>
+      <div id="materials-viewer" style="display:none">
+        <div class="materials-layout">
+          <div class="topic-sidebar">
+            <div class="sidebar-header"><h3 id="sidebar-title">TÓPICOS</h3></div>
+            <div id="topic-list"></div>
+          </div>
+          <div class="content-area">
+            <div class="sc" id="topic-content">
+              <div style="text-align:center;padding:60px 20px;color:var(--tm)"><div style="font-size:48px;margin-bottom:15px">👈</div><p style="font-family:'Oswald',sans-serif;letter-spacing:2px">SELECIONE UM TÓPICO</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- INSTALAÇÕES -->
+<div id="page-instalacoes" class="page">
+  <div class="section">
+    <div class="container">
+      <div class="section-title">Instalações da ESA</div>
+      <div class="section-line"></div>
+      <div class="grid3">
+        <div class="inst-card"><div class="inst-thumb">🏫</div><div class="inst-info"><h3 style="font-family:'Oswald',sans-serif;font-size:.95rem;letter-spacing:1.5px;margin-bottom:8px">BLOCO DE ENSINO</h3><p style="color:var(--tm);font-size:.85rem">Salas climatizadas, laboratórios de informática e simulação, auditório com 500 lugares.</p></div></div>
+        <div class="inst-card"><div class="inst-thumb">🏃</div><div class="inst-info"><h3 style="font-family:'Oswald',sans-serif;font-size:.95rem;letter-spacing:1.5px;margin-bottom:8px">CAMPO DE INSTRUÇÃO</h3><p style="color:var(--tm);font-size:.85rem">200 hectares para instrução tática e exercícios de combate simulado.</p></div></div>
+        <div class="inst-card"><div class="inst-thumb">🔫</div><div class="inst-info"><h3 style="font-family:'Oswald',sans-serif;font-size:.95rem;letter-spacing:1.5px;margin-bottom:8px">ESTANDE DE TIRO</h3><p style="color:var(--tm);font-size:.85rem">Estandes cobertos e descobertos para fuzil, pistola e metralhadoras.</p></div></div>
+        <div class="inst-card"><div class="inst-thumb">🏋️</div><div class="inst-info"><h3 style="font-family:'Oswald',sans-serif;font-size:.95rem;letter-spacing:1.5px;margin-bottom:8px">COMPLEXO ESPORTIVO</h3><p style="color:var(--tm);font-size:.85rem">Ginásios, piscina olímpica, quadras poliesportivas, campo de futebol e cross training.</p></div></div>
+        <div class="inst-card"><div class="inst-thumb">🍽️</div><div class="inst-info"><h3 style="font-family:'Oswald',sans-serif;font-size:.95rem;letter-spacing:1.5px;margin-bottom:8px">RANCHO MILITAR</h3><p style="color:var(--tm);font-size:.85rem">Refeitório com capacidade para 1.200 militares, 3 refeições diárias.</p></div></div>
+        <div class="inst-card"><div class="inst-thumb">🛏️</div><div class="inst-info"><h3 style="font-family:'Oswald',sans-serif;font-size:.95rem;letter-spacing:1.5px;margin-bottom:8px">ALOJAMENTOS</h3><p style="color:var(--tm);font-size:.85rem">Internato completo para alunos do CFS com infraestrutura moderna.</p></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTATO -->
+<div id="page-contato" class="page">
+  <div class="section">
+    <div class="container">
+      <div class="section-title">Contato</div>
+      <div class="section-line"></div>
+      <div class="grid2">
+        <div class="card">
+          <div class="contact-item"><div class="contact-icon">📍</div><div><strong>Endereço</strong><p style="color:var(--tm);font-size:.9rem;margin-top:4px">Escola de Sargentos das Armas<br>Av. Tiradentes, s/nº<br>Três Corações — MG | CEP: 37.410-000</p></div></div>
+          <div class="contact-item"><div class="contact-icon">📞</div><div><strong>Telefone</strong><p style="color:var(--tm);font-size:.9rem;margin-top:4px">(35) 3239-1000</p></div></div>
+          <div class="contact-item"><div class="contact-icon">🌐</div><div><strong>Site Oficial</strong><p style="color:var(--tm);font-size:.9rem;margin-top:4px">www.esa.eb.mil.br</p></div></div>
+          <div class="contact-item"><div class="contact-icon">📧</div><div><strong>E-mail CASM</strong><p style="color:var(--tm);font-size:.9rem;margin-top:4px">casm@esa.eb.mil.br</p></div></div>
+        </div>
+        <div>
+          <div class="card" style="margin-bottom:20px">
+            <h3 style="font-family:'Oswald',sans-serif;color:var(--gold);margin-bottom:15px;letter-spacing:1.5px">📅 Horário de Atendimento</h3>
+            <div class="crono-day"><span class="crono-label">Seg - Sex</span><span>07h00 às 17h00</span></div>
+            <div class="crono-day"><span class="crono-label">Sábado</span><span>07h00 às 12h00</span></div>
+            <div class="crono-day"><span class="crono-label">Dom/Feriado</span><span>Sem expediente</span></div>
+          </div>
+          <div class="alert-box"><div style="font-size:24px">⚠️</div><div><strong style="color:var(--gold);font-family:'Oswald',sans-serif;letter-spacing:1px">ATENÇÃO</strong><p style="color:var(--tm);font-size:.88rem;margin-top:6px">Para informações sobre o CASM, consulte exclusivamente o edital oficial publicado no Diário Oficial da União e o site www.esa.eb.mil.br.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div><div class="footer-logo">⚔️ ESA</div><p style="color:var(--tm);font-size:.85rem;margin-bottom:12px">Escola de Sargentos das Armas<br>Três Corações — MG — Brasil</p><p style="color:var(--td);font-size:.78rem">Fundada em 27 de Agosto de 1956</p></div>
+      <div><div style="font-family:'Oswald',sans-serif;color:var(--gold);letter-spacing:2px;margin-bottom:15px;font-size:.9rem">NAVEGAÇÃO</div><div class="footer-links"><a onclick="showPage('home')">Início</a><a onclick="showPage('sobre')">Sobre a ESA</a><a onclick="showPage('historia')">História</a><a onclick="showPage('concurso')">Concurso CASM</a><a onclick="showPage('materiais')">Material de Estudos</a><a onclick="showPage('contato')">Contato</a></div></div>
+      <div><div style="font-family:'Oswald',sans-serif;color:var(--gold);letter-spacing:2px;margin-bottom:15px;font-size:.9rem">MATÉRIAS</div><div class="footer-links"><a onclick="showPage('materiais');showSubject('matematica')">📐 Matemática</a><a onclick="showPage('materiais');showSubject('portugues')">📚 Português</a><a onclick="showPage('materiais');showSubject('ingles')">🌐 Inglês</a><a onclick="showPage('materiais');showSubject('historia')">🏛️ História</a><a onclick="showPage('materiais');showSubject('cronograma')">📅 Cronograma</a><a onclick="showPage('materiais');showSubject('questoes')">❓ Questões</a></div></div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 Portal ESA — Escola de Sargentos das Armas | Três Corações — MG</p><p style="margin-top:5px">Site não oficial. Conteúdo educacional para preparação ao CASM.</p></div>
+  </div>
+</footer>
+
+<script>
+const SUBJECTS_DATA={matematica:{name:'Matemática',topics:[{id:'aritmetica',name:'🔢 Aritmética',content:`<h2>📊 ARITMÉTICA</h2><h3>1. Conjuntos Numéricos</h3><p>Os conjuntos numéricos são organizados em ordem crescente de amplitude:</p><ul><li><strong>ℕ (Naturais):</strong> {0, 1, 2, 3, ...}</li><li><strong>ℤ (Inteiros):</strong> {..., -2, -1, 0, 1, 2, ...}</li><li><strong>ℚ (Racionais):</strong> Escritos na forma p/q, q≠0</li><li><strong>ℝ (Reais):</strong> ℚ + Irracionais. Relação: ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ</li></ul><h3>2. Divisibilidade</h3><table class="tbl"><tr><th>Divisor</th><th>Critério</th><th>Exemplo</th></tr><tr><td>2</td><td>Último dígito par</td><td>128 ✓</td></tr><tr><td>3</td><td>Soma dos dígitos ÷ 3</td><td>123: 6 ÷ 3 ✓</td></tr><tr><td>5</td><td>Termina em 0 ou 5</td><td>135, 240 ✓</td></tr><tr><td>9</td><td>Soma dos dígitos ÷ 9</td><td>729: 18 ÷ 9 ✓</td></tr><tr><td>10</td><td>Termina em 0</td><td>150, 3200 ✓</td></tr></table><h3>3. MDC e MMC</h3><div class="fbox"><h4>📐 Fórmulas</h4><p><strong>MDC (Euclides):</strong> Divide o maior pelo menor; repete até resto=0.</p><p><strong>MMC (Fatoração):</strong> Primos com maior expoente.</p><p><strong>Relação:</strong> MDC(a,b) × MMC(a,b) = a × b</p><p><strong>Potências:</strong> aᵐ × aⁿ = aᵐ⁺ⁿ | a⁰ = 1 | a⁻ⁿ = 1/aⁿ</p></div><div class="ebox"><h4>✏️ Exemplo</h4><p><strong>24 soldados infantaria + 36 cavalaria. Pelotões iguais maiores possíveis?</strong></p><p>MDC(24,36) = 12 soldados/pelotão → 2 + 3 = <strong>5 pelotões</strong></p></div><div class="tbox"><h4>⚡ Macete</h4><p>MDC = Divide. MMC = Multiplica. Atalho: MMC = (a×b) ÷ MDC(a,b)</p></div><div class="qbox"><h4>❓ Questão ESA</h4><p>Equipe A dispara a cada 4 min, equipe B a cada 6 min. Juntas às 08h00, quando voltam ao mesmo tempo?</p><div class="gbox show">🔑 B — MMC(4,6)=12 → 08h12.</div></div>`},{id:'razao',name:'📏 Razão e Proporção',content:`<h2>📏 RAZÃO E PROPORÇÃO</h2><h3>1. Razão</h3><p>Razão é o quociente entre dois números: r = a/b (b ≠ 0).</p><h3>2. Proporção</h3><p>Igualdade entre duas razões: a/b = c/d. Produto dos extremos = Produto dos meios → a×d = b×c</p><div class="fbox"><h4>📐 Fórmulas</h4><p><strong>4ª Proporcional:</strong> a/b = c/x → x = (b×c)/a</p><p><strong>Divisão Proporcional:</strong> Parcela₁ = N × a₁/(a₁+a₂+a₃)</p><p><strong>Diretamente proporcional:</strong> dobra um → dobra o outro</p><p><strong>Inversamente proporcional:</strong> dobra um → cai metade o outro</p></div><div class="ebox"><h4>✏️ Exemplo</h4><p><strong>Rancho R$1.800 dividido entre pelotões de 20, 30 e 40 soldados:</strong></p><p>Razão 2:3:4 (soma=9) → R$400 / R$600 / R$800</p></div><div class="qbox"><h4>❓ Questão ESA</h4><p>5 soldados constroem abrigo em 12 dias. Quantos dias 3 soldados levam?</p><div class="gbox show">🔑 Inversa: 5×12=3×x → x=20 dias.</div></div>`},{id:'porcent',name:'💰 Porcentagem',content:`<h2>💰 PORCENTAGEM</h2><div class="fbox"><h4>📐 Fórmulas</h4><p>% de x: (P/100)×x | Aumento: ×(1+P/100) | Desconto: ×(1-P/100)</p><p>Variação %: [(Vf-Vi)/Vi]×100</p><p>J. Simples: C×i×t | J. Composto: C×(1+i)ᵗ</p></div><div class="tbox"><h4>⚡ Armadilha</h4><p>+30% depois -30% NÃO volta ao original! 1,3×0,7=0,91 → queda de 9%</p></div><div class="ebox"><h4>✏️ Exemplo</h4><p>Sargento ganha R$4.000 + aumento 15%: 4000×1,15 = <strong>R$4.600</strong></p></div><div class="qbox"><h4>❓ Questão ESA</h4><p>Equipamento R$8.000, reduzido 20% depois aumentado 20%. Preço final?</p><div class="gbox show">🔑 8000×0,80×1,20 = R$7.680.</div></div>`},{id:'equacoes',name:'🔣 Equações',content:`<h2>🔣 EQUAÇÕES</h2><h3>1º Grau: ax + b = 0 → x = -b/a</h3><h3>2º Grau: ax² + bx + c = 0</h3><div class="fbox"><h4>📐 Bhaskara</h4><p><strong>Δ = b² - 4ac</strong></p><p><strong>x = (-b ± √Δ) / 2a</strong></p><p>Δ>0: 2 raízes | Δ=0: 1 raiz | Δ<0: sem raiz real</p><p><strong>Girard:</strong> x₁+x₂=-b/a | x₁×x₂=c/a</p></div><div class="ebox"><h4>✏️ Exemplo</h4><p>x²-5x+6=0 → Δ=1 → x₁=3, x₂=2</p></div><div class="qbox"><h4>❓ Questão ESA</h4><p>Soma dos quadrados de dois números consecutivos = 61. Quais?</p><div class="gbox show">🔑 n²+(n+1)²=61 → n=5 → números: 5 e 6.</div></div>`},{id:'funcoes',name:'📈 Funções',content:`<h2>📈 FUNÇÕES</h2><h3>1º Grau: f(x)=ax+b → reta. Zero: x=-b/a</h3><h3>2º Grau: f(x)=ax²+bx+c → parábola</h3><p>Vértice: V=(-b/2a, -Δ/4a)</p><h3>Exponencial: f(x)=aˣ (a>0, a≠1)</h3><h3>Logarítmica: f(x)=logₐx (inversa da exponencial)</h3><div class="fbox"><h4>📐 Fórmulas Log</h4><p>log(a·b)=log a+log b | log(a/b)=log a-log b | log aⁿ=n·log a</p><p>Mudança de base: logₐx = log x / log a</p></div><div class="qbox"><h4>❓ Questão ESA</h4><p>f(x)=2x+3 representa km percorridos em x horas. Distância em 5h?</p><div class="gbox show">🔑 f(5)=2(5)+3=13 km.</div></div>`},{id:'papg',name:'📊 PA e PG',content:`<h2>📊 PA e PG</h2><h3>Progressão Aritmética (PA)</h3><div class="fbox"><h4>📐 PA</h4><p><strong>Termo geral:</strong> aₙ = a₁+(n-1)·r</p><p><strong>Soma:</strong> Sₙ = n·(a₁+aₙ)/2</p></div><h3>Progressão Geométrica (PG)</h3><div class="fbox"><h4>📐 PG</h4><p><strong>Termo geral:</strong> aₙ = a₁·q^(n-1)</p><p><strong>Soma finita:</strong> Sₙ = a₁·(qⁿ-1)/(q-1)</p><p><strong>Soma infinita (|q|&lt;1):</strong> S∞ = a₁/(1-q)</p></div><div class="ebox"><h4>✏️ Exemplo PA</h4><p>Soldado corre 500m, 700m, 900m... em 10 dias. Total?</p><p>a₁₀=500+9×200=2300 → S₁₀=10×(500+2300)/2=<strong>14.000m = 14km</strong></p></div><div class="qbox"><h4>❓ PG — Questão ESA</h4><p>Bateria: 3 tiros no 1° dia, dobrando diariamente. Total em 7 dias?</p><div class="gbox show">🔑 S₇=3×(2⁷-1)/(2-1)=3×127=381 tiros.</div></div>`},{id:'geoplana',name:'📐 Geometria Plana',content:`<h2>📐 GEOMETRIA PLANA</h2><div class="fbox"><h4>📐 Fórmulas Essenciais</h4><p>Triângulo: A=(b×h)/2 | Equilátero: A=(l²√3)/4</p><p>Retângulo: A=b×h | Quadrado: A=l², diagonal=l√2</p><p>Losango: A=(d₁×d₂)/2 | Trapézio: A=[(B+b)×h]/2</p><p>Círculo: A=πr² | Circunferência: C=2πr</p><p>Pitágoras: a²=b²+c² (hipotenusa²=cateto²+cateto²)</p></div><div class="ebox"><h4>✏️ Exemplo</h4><p>Terreno triangular 80m×60m: A=(80×60)/2=2400m²</p></div><div class="qbox"><h4>❓ Questão ESA</h4><p>Campo retangular 120×80m, 5 voltas. Metros percorridos?</p><div class="gbox show">🔑 P=2×(120+80)=400m → 5×400=2.000m.</div></div>`},{id:'trigo',name:'📐 Trigonometria',content:`<h2>📐 TRIGONOMETRIA</h2><div class="fbox"><h4>📐 Razões — SOH-CAH-TOA</h4><p><strong>sen θ = co/h | cos θ = ca/h | tg θ = co/ca</strong></p><table class="tbl"><tr><th>θ</th><th>sen</th><th>cos</th><th>tg</th></tr><tr><td>30°</td><td>1/2</td><td>√3/2</td><td>√3/3</td></tr><tr><td>45°</td><td>√2/2</td><td>√2/2</td><td>1</td></tr><tr><td>60°</td><td>√3/2</td><td>1/2</td><td>√3</td></tr></table><p>Identidade: sen²θ+cos²θ=1</p><p>Lei dos Senos: a/senA=b/senB=c/senC</p><p>Lei dos Cossenos: a²=b²+c²-2bc·cosA</p></div><div class="qbox"><h4>❓ Questão ESA</h4><p>Artilheiro a 500m de distância horizontal do alvo, ângulo 45°. Altura do alvo?</p><div class="gbox show">🔑 tg45°=h/500 → 1=h/500 → h=500m.</div></div>`},{id:'estat',name:'📊 Estatística',content:`<h2>📊 ESTATÍSTICA</h2><h3>Medidas de Tendência Central</h3><p><strong>Média:</strong> soma÷quantidade | <strong>Mediana:</strong> valor central ordenado | <strong>Moda:</strong> mais frequente</p><div class="fbox"><h4>📐 Dispersão</h4><p>Variância: Σ(xi-x̄)²/n | Desvio Padrão: √variância | CV=(σ/x̄)×100%</p></div><div class="ebox"><h4>✏️ Exemplo</h4><p>Notas 5,6,7,8,9 → Média=7 | Mediana=7 | Moda=amodal</p></div><div class="qbox"><h4>❓ Questão ESA</h4><p>5 soldados: 8,6,7,9,x. Média=7,6. Valor de x?</p><div class="gbox show">🔑 (30+x)/5=7,6 → x=8.</div></div>`},{id:'prob',name:'🎲 Probabilidade',content:`<h2>🎲 PROBABILIDADE</h2><p>P(A) = nº casos favoráveis / nº casos possíveis</p><div class="fbox"><h4>📐 Fórmulas</h4><p>0 ≤ P(A) ≤ 1 | P(Aᶜ)=1-P(A)</p><p>P(A∪B)=P(A)+P(B)-P(A∩B)</p><p>Independentes: P(A∩B)=P(A)·P(B)</p><p>Condicional: P(A|B)=P(A∩B)/P(B)</p></div><div class="ebox"><h4>✏️ Exemplo</h4><p>20 soldados: 12 inf + 8 cav. P(sortear infantaria)?</p><p>P=12/20=3/5=<strong>60%</strong></p></div><div class="qbox"><h4>❓ Questão ESA</h4><p>Dado 6 faces. P(sair primo)?</p><div class="gbox show">🔑 Primos: 2,3,5 → P=3/6=1/2=50%.</div></div>`},{id:'combin',name:'🔢 Combinatória',content:`<h2>🔢 ANÁLISE COMBINATÓRIA</h2><div class="fbox"><h4>📐 Fórmulas</h4><p><strong>Fatorial:</strong> n!=n×(n-1)×...×1 | 0!=1</p><p><strong>Permutação:</strong> Pₙ=n!</p><p><strong>Arranjo:</strong> Aₙₖ=n!/(n-k)! (COM ordem)</p><p><strong>Combinação:</strong> Cₙₖ=n!/[k!×(n-k)!] (SEM ordem)</p></div><div class="tbox"><h4>⚡ Macete</h4><p>Ordem IMPORTA → Arranjo | NÃO importa → Combinação</p></div><div class="ebox"><h4>✏️ Exemplo</h4><p>10 soldados, 3 escolhidos sem ordem: C(10,3)=(10×9×8)/(3×2×1)=<strong>120</strong></p></div><div class="qbox"><h4>❓ Questão ESA</h4><p>5 sargentos e 3 cabos. Comissões de 2 sargentos + 1 cabo?</p><div class="gbox show">🔑 C(5,2)×C(3,1)=10×3=30 comissões.</div></div>`}]},
+portugues:{name:'Português',topics:[{id:'interp',name:'📖 Interpretação de Texto',content:`<h2>📖 INTERPRETAÇÃO DE TEXTO</h2><h3>Tipos Textuais</h3><ul><li><strong>Narrativo:</strong> personagens, tempo, espaço, enredo</li><li><strong>Descritivo:</strong> características de pessoas/lugares</li><li><strong>Dissertativo:</strong> tese + argumentos + conclusão</li><li><strong>Injuntivo:</strong> instruções, regulamentos</li></ul><div class="tbox"><h4>⚡ Pegadinhas ESA</h4><p>❌ "De acordo com o texto" ≠ o que você sabe externamente</p><p>❌ Cuidado com "apenas","somente","sempre","nunca"</p><p>✅ A resposta correta SEMPRE está no texto</p></div><div class="fbox"><h4>📐 Técnicas</h4><p>1. Leia todo o texto antes | 2. Sublinhe ideia principal de cada parágrafo</p><p>3. Leia as questões e volte ao texto | 4. Elimine alternativas claramente erradas</p></div>`},{id:'morfol',name:'📝 Morfologia',content:`<h2>📝 MORFOLOGIA</h2><table class="tbl"><tr><th>Classe</th><th>Definição</th><th>Exemplo</th></tr><tr><td>Substantivo</td><td>Nome de seres/coisas</td><td>soldado, honra</td></tr><tr><td>Adjetivo</td><td>Caracteriza substantivo</td><td>bravo, militar</td></tr><tr><td>Verbo</td><td>Ação, estado, fenômeno</td><td>marchar, ser</td></tr><tr><td>Advérbio</td><td>Modifica verbo/adj/adv</td><td>rapidamente, muito</td></tr><tr><td>Pronome</td><td>Substitui substantivo</td><td>ele, seu, este</td></tr><tr><td>Preposição</td><td>Liga termos</td><td>de, em, para, com</td></tr><tr><td>Conjunção</td><td>Liga orações</td><td>e, mas, porque, se</td></tr></table><h3>Vozes Verbais</h3><p><strong>Ativa:</strong> "O comandante elogiou o soldado."</p><p><strong>Passiva:</strong> "O soldado foi elogiado pelo comandante."</p><p><strong>Reflexiva:</strong> "O soldado feriu-se."</p>`},{id:'sintaxe',name:'🔗 Sintaxe',content:`<h2>🔗 SINTAXE</h2><h3>Termos Essenciais</h3><p><strong>Sujeito:</strong> Quem pratica/sofre a ação. Tipos: Simples, Composto, Oculto, Indeterminado.</p><p><strong>Predicado:</strong> Verbal (VT/VI), Nominal (VL+predicativo), Verbo-nominal.</p><h3>Termos Integrantes</h3><p><strong>Objeto Direto (OD):</strong> sem preposição. "O soldado limpou o fuzil."</p><p><strong>Objeto Indireto (OI):</strong> com preposição. "Obedeceu ao comandante."</p><h3>Termos Acessórios</h3><p><strong>Adjunto Adnominal:</strong> modifica substantivo. "O valoroso soldado"</p><p><strong>Adjunto Adverbial:</strong> modifica verbo. "Marchou corajosamente."</p><p><strong>Aposto:</strong> explica. "O general, comandante da tropa, discursou."</p><p><strong>Vocativo:</strong> chamamento. "Soldado, atenção!"</p>`},{id:'concord',name:'✅ Concordância',content:`<h2>✅ CONCORDÂNCIA</h2><h3>Verbal — Regras Especiais</h3><p>Sujeito composto antes do verbo → plural</p><p><strong>HAVER impessoal:</strong> SEMPRE singular. "Havia soldados." (NUNCA "haviam")</p><p><strong>FAZER impessoal:</strong> SEMPRE singular. "Faz dois anos." (NUNCA "fazem")</p><p>"Um dos que" → verbo plural. "Ele é um dos que mais se destacaram."</p><h3>Nominal</h3><p>Adjetivo concorda em gênero e número com o substantivo.</p><div class="tbox"><h4>⚡ Pegadinhas ESA</h4><p>❌ "Haviam muitos candidatos" → ✅ "Havia muitos candidatos"</p><p>❌ "Fazem dois anos" → ✅ "Faz dois anos"</p></div>`},{id:'crase',name:'🔀 Regência e Crase',content:`<h2>🔀 REGÊNCIA E CRASE</h2><h3>Verbos de Regência Importante</h3><table class="tbl"><tr><th>Verbo</th><th>Preposição</th><th>Exemplo</th></tr><tr><td>Aspirar (desejar)</td><td>a</td><td>Aspira ao cargo</td></tr><tr><td>Assistir (ver)</td><td>a</td><td>Assistiu ao desfile</td></tr><tr><td>Obedecer</td><td>a</td><td>Obedeceu ao comando</td></tr><tr><td>Preferir</td><td>a (NÃO "do que")</td><td>Prefere inf. a cav.</td></tr></table><h3>Crase</h3><p>Crase = a (artigo) + a (preposição).</p><p><strong>OBRIGATÓRIO:</strong> Antes de feminino com artigo. "Fui à escola."</p><p><strong>PROIBIDO:</strong> Antes de masculino, verbos, pronomes pessoais.</p><div class="tbox"><h4>⚡ Macete</h4><p>Substitua por masculino: se pedir "ao" → crase | se pedir "a" → sem crase</p><p>"Fui à cidade" → "Fui ao bairro" → ✅ crase</p></div>`},{id:'pontuacao',name:', Pontuação',content:`<h2>PONTUAÇÃO</h2><h3>Vírgula — Usos Corretos</h3><p>✅ Adjunto adverbial deslocado: "Na batalha, os soldados avançaram."</p><p>✅ Aposto: "O general, comandante da 3ª RM, discursou."</p><p>✅ Vocativo: "Soldados, atenção!"</p><p>✅ Enumeração: "Fuzil, colete, capacete e rádio."</p><p>❌ NÃO separar sujeito do predicado: ❌ "O comandante, deu a ordem."</p><p>❌ NÃO separar verbo do objeto: ❌ "O soldado limpou, o fuzil."</p><h3>Outros</h3><p><strong>;</strong> Separa orações coordenadas longas | <strong>:</strong> Introduz citação/enumeração</p><p><strong>—</strong> Isola explicações | <strong>...</strong> Suspense ou hesitação</p>`},{id:'figuras',name:'🎭 Figuras de Linguagem',content:`<h2>🎭 FIGURAS DE LINGUAGEM</h2><table class="tbl"><tr><th>Figura</th><th>Definição</th><th>Exemplo</th></tr><tr><td>Metáfora</td><td>Comparação implícita</td><td>"O soldado é um leão"</td></tr><tr><td>Comparação</td><td>Com "como"</td><td>"Rápido como projétil"</td></tr><tr><td>Hipérbole</td><td>Exagero</td><td>"Marchei mil km hoje"</td></tr><tr><td>Eufemismo</td><td>Suavização</td><td>"Baixou" (=morreu)</td></tr><tr><td>Ironia</td><td>Dizer o contrário</td><td>"Que pontualidade!" (atrasado)</td></tr><tr><td>Antítese</td><td>Oposição de ideias</td><td>"Na paz, pronto para guerra"</td></tr><tr><td>Personificação</td><td>Vida humana a inanimado</td><td>"A pátria chama seus filhos"</td></tr></table><div class="tbox"><h4>⚡ Dica</h4><p>Metáfora: SEM "como" | Comparação/Símile: COM "como"</p></div>`}]},
+ingles:{name:'Inglês',topics:[{id:'present',name:'📅 Present Tenses',content:`<h2>📅 PRESENT TENSES</h2><h3>Simple Present</h3><p>Uso: Fatos, hábitos, verdades. Signal words: always, usually, often, never, every day.</p><div class="fbox"><h4>📐 Structure</h4><p>(+) He marches every day. | (-) He doesn't sleep late. | (?) Does she speak English?</p></div><h3>Present Continuous</h3><p>Uso: Acontecendo AGORA. Signal words: now, at the moment, currently.</p><div class="fbox"><h4>📐 Structure</h4><p>(+) The troops are advancing. | (-) He isn't resting. | (?) Are they training?</p></div><div class="ebox"><h4>✏️ Compare</h4><p>"He trains every day." = Hábito | "He is training now." = Acontecendo agora</p></div>`},{id:'past',name:'⏮️ Past Tenses',content:`<h2>⏮️ PAST TENSES</h2><h3>Simple Past</h3><p>Regular: add -ed (march→marched). Signal: yesterday, last week, ago.</p><div class="fbox"><h4>📐 Structure</h4><p>(+) They advanced. | (-) They didn't retreat. | (?) Did they win?</p></div><h3>Verbos Irregulares Principais</h3><table class="tbl"><tr><th>Base</th><th>Past</th><th>Participle</th></tr><tr><td>go</td><td>went</td><td>gone</td></tr><tr><td>see</td><td>saw</td><td>seen</td></tr><tr><td>fight</td><td>fought</td><td>fought</td></tr><tr><td>lead</td><td>led</td><td>led</td></tr><tr><td>win</td><td>won</td><td>won</td></tr><tr><td>give</td><td>gave</td><td>given</td></tr></table>`},{id:'modals',name:'🔧 Modals & Future',content:`<h2>🔧 MODALS E FUTURO</h2><table class="tbl"><tr><th>Modal</th><th>Significado</th><th>Exemplo</th></tr><tr><td>can/could</td><td>Capacidade</td><td>He can shoot accurately.</td></tr><tr><td>must</td><td>Obrigação forte</td><td>Soldiers must obey orders.</td></tr><tr><td>should</td><td>Conselho</td><td>You should study daily.</td></tr><tr><td>may/might</td><td>Possibilidade</td><td>It might rain.</td></tr></table><h3>Future</h3><p><strong>Will:</strong> Decisão espontânea. "I will help you."</p><p><strong>Be going to:</strong> Plano. "They are going to attack."</p>`},{id:'reading',name:'📄 Reading Comprehension',content:`<h2>📄 READING COMPREHENSION</h2><h3>Estratégias</h3><p><strong>Skimming:</strong> Leitura rápida — ideia geral (título, 1° e último parágrafo)</p><p><strong>Scanning:</strong> Busca de info específica (nomes, datas, números)</p><p><strong>Leia as questões PRIMEIRO</strong> — saiba o que procurar</p><div class="fbox"><h4>📐 Vocabulário Militar</h4><p>army=Exército | navy=Marinha | sergeant=sargento | weapon=arma | rifle=fuzil</p><p>mission=missão | command=comando | battle=batalha | duty=dever | discipline=disciplina</p><p>headquarters=quartel-general | troop=tropa | ammunition=munição | peace=paz</p></div><h3>Prefixos/Sufixos</h3><p>un-=negação | re-=repetição | -tion=substantivo | -ly=advérbio | -er/-or=agente</p>`},{id:'grammar',name:'📝 Grammar Essencial',content:`<h2>📝 GRAMMAR ESSENCIAL</h2><h3>Passive Voice: be + past participle</h3><div class="fbox"><h4>📐 Passive</h4><p>Present: is/are+pp | Past: was/were+pp | Future: will be+pp</p><p>"The commander gave the order." → "The order was given by the commander."</p></div><h3>Conditionals</h3><table class="tbl"><tr><th>Tipo</th><th>Estrutura</th><th>Uso</th></tr><tr><td>Zero</td><td>If+present, present</td><td>Fatos gerais</td></tr><tr><td>1° (Real)</td><td>If+present, will+base</td><td>Futuro possível</td></tr><tr><td>2° (Irreal)</td><td>If+past, would+base</td><td>Hipótese presente</td></tr><tr><td>3° (Impossível)</td><td>If+past perf, would have+pp</td><td>Passado hipotético</td></tr></table>`}]},
+historia:{name:'História',topics:[{id:'colonial',name:'🌿 Brasil Colonial',content:`<h2>🌿 BRASIL COLONIAL (1500–1822)</h2><div class="fbox"><h4>📐 Datas-Chave</h4><p>1500 — Chegada de Cabral | 1532 — Capitanias Hereditárias | 1549 — Governo Geral (Tomé de Sousa)</p><p>1630-1654 — Invasão holandesa | 1789 — Inconfidência Mineira (Tiradentes)</p><p>1808 — Chegada da Família Real | 1822 — Independência</p></div><h3>Ciclos Econômicos</h3><p><strong>Pau-brasil (1500-1530):</strong> Escambo | <strong>Açúcar (1530-1650):</strong> Nordeste</p><p><strong>Mineração (1700s):</strong> Minas Gerais | <strong>Café (séc. XIX):</strong> SP/RJ</p>`},{id:'imperio',name:'👑 Império',content:`<h2>👑 BRASIL IMPÉRIO (1822–1889)</h2><p><strong>7/09/1822:</strong> Dom Pedro I — "Independência ou Morte!" — Ipiranga.</p><h3>Períodos</h3><p><strong>1° Reinado (1822-31):</strong> Constituição de 1824, Poder Moderador</p><p><strong>Regencial (1831-40):</strong> Cabanagem, Balaiada, Farroupilha</p><p><strong>2° Reinado (1840-89):</strong> Pedro II — 49 anos de governo</p><h3>Abolição — Datas</h3><p>Lei Eusébio (1850) → Lei do Ventre Livre (1871) → Lei dos Sexagenários (1885) → <strong>Lei Áurea (1888 — Princesa Isabel)</strong></p><p><strong>Guerra do Paraguai (1864-1870):</strong> Brasil, Argentina, Uruguai vs Paraguai</p>`},{id:'republica',name:'🏛️ República',content:`<h2>🏛️ REPÚBLICA VELHA E ERA VARGAS</h2><p><strong>15/11/1889:</strong> Marechal Deodoro proclama a República.</p><h3>República Velha (1889-1930)</h3><p>Política do Café com Leite (SP+MG). Coronelismo. Voto de cabresto. Tenentismo (1920s). Coluna Prestes (1925-27).</p><h3>Era Vargas (1930-1945)</h3><p>Revolução de 30. Estado Novo (1937-45): ditadura + trabalhismo. CLT (1943). FEB na Itália (2ª Guerra).</p><div class="fbox"><h4>📐 FEB</h4><p>25.334 soldados na Itália. Monte Castelo, Montese. "O Brasil entrou na guerra, e a cobra fumou."</p></div>`},{id:'ditadura',name:'⚔️ Ditadura Militar',content:`<h2>⚔️ DITADURA MILITAR (1964–1985)</h2><table class="tbl"><tr><th>Presidente</th><th>Período</th><th>Destaque</th></tr><tr><td>Castelo Branco</td><td>1964-67</td><td>AI-2, PAEG</td></tr><tr><td>Costa e Silva</td><td>1967-69</td><td>AI-5 (1968)</td></tr><tr><td>Médici</td><td>1969-74</td><td>"Anos de chumbo", Milagre econômico</td></tr><tr><td>Geisel</td><td>1974-79</td><td>Abertura lenta e gradual</td></tr><tr><td>Figueiredo</td><td>1979-85</td><td>Anistia, Diretas Já</td></tr></table><h3>Redemocratização</h3><p>"Diretas Já!" (1983-84). Tancredo Neves eleito (falece). Sarney assume. Constituição de 1988.</p>`},{id:'atualidades',name:'🌍 Nova República',content:`<h2>🌍 NOVA REPÚBLICA E GEOPOLÍTICA</h2><p>Sarney → Collor (impeachment) → Itamar → FHC → Lula → Dilma (impeachment) → Temer → Bolsonaro → Lula</p><p><strong>Plano Real (1994):</strong> estabilização econômica. Pré-sal. Copa 2014. Olimpíadas 2016.</p><h3>Brasil no Mundo</h3><p>BRICS | G20 | ONU | MERCOSUL | Missões de paz (Haiti, etc.)</p><h3>Forças Armadas</h3><p>Ministério da Defesa → Exército | Marinha | Força Aérea<br>Missões: defesa territorial, GLO, paz ONU, ajuda humanitária.</p>`}]},
+geografia:{name:'Geografia',topics:[{id:'brasil',name:'🗺️ Brasil — Território',content:`<h2>🗺️ BRASIL — TERRITÓRIO</h2><p>8.515.767 km² — 5ª maior nação do mundo. Limita com todos os países sul-americanos exceto Chile e Equador.</p><table class="tbl"><tr><th>Região</th><th>Estados</th><th>Característica</th></tr><tr><td>Norte</td><td>7</td><td>Maior área, Amazônia</td></tr><tr><td>Nordeste</td><td>9</td><td>Semiárido, Caatinga</td></tr><tr><td>Centro-Oeste</td><td>4</td><td>Cerrado, Brasília, agronegócio</td></tr><tr><td>Sudeste</td><td>4</td><td>Maior PIB e população</td></tr><tr><td>Sul</td><td>3</td><td>Subtropical, imigração europeia</td></tr></table>`},{id:'clima',name:'🌤️ Clima e Vegetação',content:`<h2>🌤️ CLIMA E VEGETAÇÃO</h2><table class="tbl"><tr><th>Clima</th><th>Região</th><th>Característica</th></tr><tr><td>Equatorial</td><td>Norte (Amazônia)</td><td>Quente, úmido, chuvas o ano todo</td></tr><tr><td>Tropical</td><td>Centro-leste</td><td>Chuvas no verão, seco no inverno</td></tr><tr><td>Semiárido</td><td>Nordeste</td><td>Seco, irregular, secas prolongadas</td></tr><tr><td>Subtropical</td><td>Sul</td><td>Frio no inverno, geadas possíveis</td></tr></table><h3>Biomas</h3><p><strong>Floresta Amazônica:</strong> maior tropical do mundo | <strong>Cerrado:</strong> 2° maior bioma, "savana brasileira"</p><p><strong>Caatinga:</strong> único do Brasil, Nordeste | <strong>Mata Atlântica:</strong> &lt;12% restante, alta biodiversidade</p><p><strong>Pantanal:</strong> maior planície inundável do mundo | <strong>Pampa:</strong> Sul do RS</p>`},{id:'geopolit',name:'🌐 Geopolítica',content:`<h2>🌐 GEOPOLÍTICA MUNDIAL</h2><table class="tbl"><tr><th>Bloco</th><th>Países</th><th>Característica</th></tr><tr><td>União Europeia</td><td>27 países</td><td>Integração política/econômica, Euro</td></tr><tr><td>NAFTA/USMCA</td><td>EUA, Canadá, México</td><td>Livre comércio N. América</td></tr><tr><td>MERCOSUL</td><td>BR, AR, UY, PY</td><td>Zona aduaneira S. América</td></tr><tr><td>BRICS</td><td>BR, RU, IN, CH, AS</td><td>Economias emergentes</td></tr></table><h3>ONU</h3><p>193 membros. Conselho de Segurança: 5 permanentes (EUA, Rússia, China, França, Reino Unido).</p><h3>OTAN</h3><p>32 membros. Art. 5: ataque a um = ataque a todos.</p>`}]},
+cronograma:{name:'Cronograma',topics:[{id:'plano',name:'📅 Plano 6 Meses',content:`<h2>📅 CRONOGRAMA 6 MESES</h2><div class="fbox"><h4>📐 Distribuição Semanal</h4><p>Matemática: 3 dias/semana | Português: 2 dias/semana | Inglês: 1 dia/semana | História+Geo: 1 dia | Simulado: sábado</p></div><h3>Meses 1-2: FUNDAMENTOS</h3><p>📐 Mat: Aritmética, Razão, Porcentagem, Equações | 📚 Port: Morfologia, Interpretação | 🌐 Ing: Simple Tenses | 🏛️ Hist: Colonial e Império</p><h3>Meses 3-4: INTERMEDIÁRIO</h3><p>📐 Mat: Funções, PA/PG, Trigonometria, Geometria | 📚 Port: Sintaxe, Concordância, Crase | 🌐 Ing: Modais, Passiva | 🏛️ Hist: República, Vargas</p><h3>Meses 5-6: REVISÃO + SIMULADOS</h3><p>📐 Mat: Estatística, Probabilidade, Combinatória + Revisão | 📚 Port: Pontuação, Figuras + Questões | Simulados 2x/semana</p><div class="tbox"><h4>⚡ Método de Revisão</h4><p><strong>24h:</strong> revise ontem nos primeiros 10min | <strong>7 dias:</strong> resumo toda sexta | <strong>30 dias:</strong> simulado completo</p></div>`},{id:'rotina',name:'⏰ Rotina Diária',content:`<h2>⏰ ROTINA DIÁRIA</h2><div class="fbox"><h4>📐 Horário Ideal</h4><p>05:30 — Despertar e hidratação | 06:00 — Treino físico (corrida+exercícios)</p><p>08:00 — Estudo Bloco 1: matéria principal (2h30) | 10:30 — Pausa 15min</p><p>10:45 — Estudo Bloco 2: questões e revisão (1h30) | 12:15 — Almoço</p><p>13:00 — Estudo Bloco 3: matéria secundária (2h) | 15:00 — Pausa ativa</p><p>15:20 — Revisão diária (1h) | 16:30 — Treino complementar (barras, flexões)</p><p>19:00 — Estudo leve: inglês, mapas | 20:30 — Revisão das anotações</p><p>21:30 — DORMIR (8h são ESSENCIAIS)</p></div><div class="tbox"><h4>⚡ Técnicas</h4><p>Pomodoro: 25min estudo+5min pausa | Mapa Mental: conexões visuais</p><p>Ensine em voz alta | Mínimo 20 questões/dia | Reveja mentalmente antes de dormir</p></div>`},{id:'taf',name:'💪 Preparação Física',content:`<h2>💪 PREPARAÇÃO FÍSICA — TAF</h2><h3>Corrida — Protocolo Cooper</h3><p>Meta mínima: 2.400m em 12min. Alvo ideal: 2.700m+</p><div class="fbox"><h4>📐 Progressão 12 Semanas</h4><p>Semanas 1-3: Rodagem 3x/sem 20-30min confortável</p><p>Semanas 4-6: 3x/sem + intervalado (tiros 400m)</p><p>Semanas 7-9: 4x/sem com ritmo de prova. Fartlek.</p><p>Semanas 10-12: Testes Cooper semanais. Polimento final.</p></div><div class="ebox"><h4>✏️ Treino Diário</h4><p>Barra fixa: 3 séries até falha (meta 12+) | Flexão: 5×15-20 | Abdominal: 4×25</p><p>Agachamento: 3×20 | Prancha: 4×45seg</p></div><div class="tbox"><h4>⚡ Dicas</h4><p>Hidratação: 3L/dia | Sono: 8h | Alimentação balanceada</p><p>Respiração 4-7-8 para controle da ansiedade (inspira 4s, segura 7s, expira 8s)</p></div>`}]},
+questoes:{name:'Banco de Questões',topics:[{id:'sim-mat',name:'📐 Simulado Matemática',content:`<h2>📐 SIMULADO — MATEMÁTICA</h2><div class="qbox"><h4>❓ QUESTÃO 01 — FÁCIL</h4><p>Uma guarnição de 48 soldados deve ser dividida em grupos iguais. Qual NÃO é possível?</p><p>A) 6 grupos | B) 8 grupos | C) 10 grupos | D) 12 grupos | E) 16 grupos</p><div class="gbox show">🔑 C) — 48/10=4,8 (não inteiro). 48 não é divisível por 10.</div></div><div class="qbox"><h4>❓ QUESTÃO 02 — MÉDIO</h4><p>PA: 1° termo=5, razão=3. Qual o 15° termo?</p><div class="gbox show">🔑 a₁₅=5+(15-1)×3=5+42=47.</div></div><div class="qbox"><h4>❓ QUESTÃO 03 — MÉDIO</h4><p>Soldado percorre 60m em 12s. Velocidade em km/h?</p><div class="gbox show">🔑 v=60/12=5 m/s → 5×3,6=18 km/h.</div></div><div class="qbox"><h4>❓ QUESTÃO 04 — DIFÍCIL</h4><p>Tropa avança 80% no 1° dia, 50% do restante no 2° dia. Quanto ainda falta?</p><div class="gbox show">🔑 Restante após 1° dia: 20%. 2°dia: 50% de 20%=10%. Falta: 20%-10%=10%.</div></div><div class="qbox"><h4>❓ QUESTÃO 05 — DIFÍCIL</h4><p>C(n,3)=20. Qual n?</p><div class="gbox show">🔑 n(n-1)(n-2)/6=20 → n(n-1)(n-2)=120. n=6: 6×5×4=120 ✓. Resposta: 6.</div></div>`},{id:'sim-port',name:'📚 Simulado Português',content:`<h2>📚 SIMULADO — PORTUGUÊS</h2><div class="qbox"><h4>❓ QUESTÃO 01</h4><p>Uso CORRETO da crase:</p><p>A) Ele foi à pé. | B) Refiro-me à situação. | C) Às vezes atrasa. | D) Aspira à uma promoção. | E) B e C corretas.</p><div class="gbox show">🔑 E) — B) correto (a+a antes de feminino). C) correto (locução adverbial fixa). A) errado (masc.). D) errado (antes de artigo indef.).</div></div><div class="qbox"><h4>❓ QUESTÃO 02</h4><p>"Haviam muitos candidatos no CASM." Está:</p><p>A) Correta | B) Errada; correto é "Havia" | C) Correta no informal | D) Errada; correto é "Haveriam" | E) Correta no coloquial</p><div class="gbox show">🔑 B) — HAVER impessoal: sempre singular. "Havia muitos candidatos."</div></div><div class="qbox"><h4>❓ QUESTÃO 03</h4><p>Em "O soldado valeroso recebeu a comenda", "valeroso" é:</p><p>A) Advérbio | B) Predicativo | C) Adjunto Adnominal | D) Aposto | E) Adj. Adverbial</p><div class="gbox show">🔑 C) "valeroso" é adjetivo que caracteriza o substantivo "soldado" = Adjunto Adnominal.</div></div>`},{id:'sim-ing',name:'🌐 Simulado Inglês',content:`<h2>🌐 SIMULADO — INGLÊS</h2><div class="qbox"><h4>❓ QUESTION 01</h4><p>"The soldiers _____ for three hours when the commander arrived."</p><p>A) trained | B) were training | C) had been training | D) have trained | E) are training</p><div class="gbox show">🔑 C) Past Perfect Continuous — ação em progresso antes de outra no passado.</div></div><div class="qbox"><h4>❓ QUESTION 02</h4><p>"Headquarters" means:</p><p>A) hospital militar | B) quartel-general | C) campo de batalha | D) estande de tiro | E) dormitório</p><div class="gbox show">🔑 B) Headquarters = quartel-general / sede de comando.</div></div><div class="qbox"><h4>❓ QUESTION 03</h4><p>"If I _____ harder, I would have passed." Complete:</p><p>A) studied | B) study | C) had studied | D) would study | E) have studied</p><div class="gbox show">🔑 C) 3° Condicional: If + past perfect, would have + pp.</div></div>`}]}};
+
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('page-'+id).classList.add('active');document.querySelectorAll('.nav-btn[data-page]').forEach(b=>{b.classList.toggle('active',b.dataset.page===id)});document.getElementById('mobile-menu').style.display='none';window.scrollTo({top:0,behavior:'smooth'})}
+function toggleMenu(){const m=document.getElementById('mobile-menu');m.style.display=m.style.display==='flex'?'none':'flex';m.style.flexDirection='column'}
+function showSubject(subjectId){const data=SUBJECTS_DATA[subjectId];if(!data)return;document.getElementById('subject-grid').style.display='none';document.getElementById('mat-intro').style.display='none';document.getElementById('materials-viewer').style.display='block';document.getElementById('mat-title').textContent='📚 '+data.name;document.getElementById('mat-breadcrumb').style.display='flex';document.getElementById('crumb-subject').textContent=data.name.toUpperCase();document.getElementById('sidebar-title').textContent=data.name.toUpperCase();const list=document.getElementById('topic-list');list.innerHTML=data.topics.map(t=>`<button class="topic-btn" id="tbtn-${t.id}" onclick="showTopic('${subjectId}','${t.id}')">${t.name}</button>`).join('');if(data.topics.length>0)showTopic(subjectId,data.topics[0].id)}
+function showTopic(subjectId,topicId){const data=SUBJECTS_DATA[subjectId];const topic=data.topics.find(t=>t.id===topicId);if(!topic)return;document.querySelectorAll('.topic-btn').forEach(b=>b.classList.remove('active'));const btn=document.getElementById('tbtn-'+topicId);if(btn)btn.classList.add('active');document.getElementById('topic-content').innerHTML=topic.content}
+function backToSubjects(){document.getElementById('subject-grid').style.display='grid';document.getElementById('mat-intro').style.display='block';document.getElementById('materials-viewer').style.display='none';document.getElementById('mat-breadcrumb').style.display='none';document.getElementById('mat-title').textContent='📚 Material de Estudos — ESA'}
+</script>
+</body>
+</html>
